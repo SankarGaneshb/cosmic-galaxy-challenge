@@ -101,7 +101,16 @@ The programme should:
 - Provide fair procedures for corrections and disputes.
 - Avoid rewarding unsupported claims or fabricated evidence.
 
-## 10. Programme Development
+## 10. Event Model
+
+The programme distinguishes between an initial controlled pilot and any subsequent public event:
+
+- **Founding Circle pilot:** a seven-day, invitation-only, asynchronous pilot. The current planning target is 10–20 participants. The proposed 20–26 December 2026 window remains provisional and is subject to the documented readiness and go/no-go decision; it is not a launch commitment.
+- **Public event:** a separate 30-day event planned for 2027. Dates and detailed format remain to be determined after reviewing the pilot and confirming readiness.
+
+Any extension of the pilot must be based on a documented operational reason and applied fairly to participants. A calendar date must never override scientific, privacy, security, submission/recovery, or reviewer-readiness requirements. If a hard readiness gate is not met, the pilot should be deferred.
+
+## 11. Programme Development
 
 The programme will develop incrementally, beginning with a controlled pilot and expanding only when scientific, operational, privacy, and participant-support requirements are adequately addressed.
 
@@ -109,7 +118,7 @@ Pilot outcomes should inform future missions, programme design, and operational 
 
 A successful pilot is not defined solely by participant numbers or competition results. Participant engagement, learning experience, scientific quality, accessibility, and operational reliability are also important measures.
 
-## 11. Charter Review
+## 12. Charter Review
 
 This charter establishes the programme's foundational purpose, ownership, and boundaries. Specific operational procedures, mission requirements, participant policies, and evaluation rules may be maintained in separate documents.
 
