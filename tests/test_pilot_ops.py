@@ -38,6 +38,22 @@ class TestPilotOps(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertIn(first, variants)
 
+    def test_none_field_not_coerced_and_revoked_rejected(self):
+        bad_row = _valid_row("FC-003", "2026-12-20T12:00:00Z")
+        bad_row["ai_disclosure"] = None
+        errors = pilot_ops.validate_submission_row(bad_row)
+        self.assertTrue(any("ai_disclosure" in e for e in errors))
+
+        revoked_row = _valid_row("FC-009", "2026-12-20T12:00:00Z")
+        audit = pilot_ops.ingest_submissions([revoked_row], revoked_ids={"FC-009"})
+        self.assertEqual(audit[0]["status"], "REVOKED_REJECTED")
+
+    def test_common_extension_close_utc_override(self):
+        ext_close = pilot_ops.parse_utc("2026-12-29T18:29:59Z")
+        row = _valid_row("FC-004", "2026-12-28T10:00:00Z")
+        audit = pilot_ops.ingest_submissions([row], close_utc=ext_close)
+        self.assertEqual(audit[0]["status"], "ACTIVE_LATEST")
+
     def test_resubmission_supersedes_and_late_excluded(self):
         rows = [
             _valid_row("FC-001", "2026-12-20T10:00:00Z", "Spiral"),

@@ -42,9 +42,9 @@
 
 ## 4. Daily Operations Checklist (20–26 Dec 2026 IST)
 1. **Access & Support:** Check `b.sankarganesh@gmail.com` for lost-invite, accessibility, or safeguarding/conduct messages (24h ack SLA).
-2. **Submission Intake & Receipts:** Export Google Form responses as CSV, run `python scripts/pilot_ops.py --ingest-csv ... --out-audit ...`, and email UTC receipt confirmations (`REC-...`) for new/updated submissions.
+2. **Submission Intake & Receipts:** Export Google Form responses as CSV, run `python scripts/pilot_ops.py --ingest-csv <export.csv> --out-audit <audit.json>` (passing `--close-utc` if an extension is active and `--revoked-ids` if any ID was revoked), and email UTC receipt confirmations (`REC-...`) for new/updated submissions.
 3. **Backup Verification:** Save daily encrypted/access-restricted CSV + audit JSON backup off-repo; verify file readability.
-4. **Reviewer Queue & Provisional Leaderboard:** Notify `S Sivanandan` of new `ACTIVE_LATEST` submissions; update `site/data/leaderboard.json` via `--build-leaderboard` (after verifying no PII/notes leaked).
+4. **Reviewer Queue & Provisional Leaderboard:** Notify `S Sivanandan` of new `ACTIVE_LATEST` submissions; update `site/data/leaderboard.json` via `python scripts/pilot_ops.py --build-leaderboard <review.json> --out-leaderboard site/data/leaderboard.json` (after verifying no PII/notes leaked).
 
 ---
 

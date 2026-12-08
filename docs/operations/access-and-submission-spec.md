@@ -27,11 +27,11 @@
 - **Resubmission & Version History:**
   - Participants may resubmit before `2026-12-26T18:29:59Z` using the same `participant_id`.
   - Every row in the Google Sheet is **append-only** (no silent overwrite).
-  - `scripts/pilot_ops.py --ingest-csv` marks the latest valid submission before `2026-12-26T18:29:59Z` as `ACTIVE_LATEST` and marks earlier versions as `SUPERSEDED` while preserving full history.
-- **Duplicate, Incomplete and Late Handling:**
-  - **Duplicate (identical content):** Marked `DUPLICATE` in audit; latest timestamped valid entry remains active.
+  - `scripts/pilot_ops.py --ingest-csv` marks the latest valid submission before `--close-utc` (default `2026-12-26T18:29:59Z`) as `ACTIVE_LATEST` and marks earlier valid versions as `SUPERSEDED` while preserving full history.
+- **Revoked, Incomplete and Late Handling:**
+  - **Revoked (`--revoked-ids`):** Marked `REVOKED_REJECTED`; excluded from scoring.
   - **Incomplete / Schema Invalid:** Flagged `INVALID`; Programme Owner notifies participant by email to resubmit before close.
-  - **Late (`> 2026-12-26T18:29:59Z` unless common extension approved):** Marked `LATE_EXCLUDED`; not scored, preserved in audit log.
+  - **Late (`> --close-utc`):** Marked `LATE_EXCLUDED`; not scored, preserved in audit log.
 - **Receipt Confirmation Template (Email):**
   > **Subject:** Mission 001 Submission Receipt — `[RECEIPT_ID]`
   > **Participant ID:** `[FC-XXX]` | **Status:** `[ACTIVE_LATEST / SUPERSEDED PRIOR VERSION]`
