@@ -14,6 +14,8 @@
 | **Participant Support & Incident Contact** | B Sankar Ganesh | `b.sankarganesh@gmail.com` | Support, accessibility requests, privacy/safeguarding incidents |
 | **Independent Astronomy Reviewer** | S Sivanandan | `sivanandansankarganesh@gmail.com` | Scientific sign-off (#16–18), rubric calibration & submission scoring |
 
+For detailed data-access boundaries and step-by-step role how-to guides (including Score Evaluator, Adult/Minor Participants, and Parents/Guardians), see [`personas-and-guides.md`](personas-and-guides.md).
+
 ---
 
 ## 2. Authoritative UTC Schedule & Common Extension Controls (#29)

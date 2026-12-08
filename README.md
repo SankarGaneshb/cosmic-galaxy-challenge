@@ -21,7 +21,7 @@ This repository owns the challenge programme, participant experience, event oper
 - [Mission 001 — Galaxy Detective](docs/missions/mission-001-galaxy-detective.md) ([JSON Schema](docs/missions/mission-001-schema.json))
 - [NGC 1300 dataset provenance](docs/datasets/ngc-1300-provenance.md) & [Optional variant assignments](docs/datasets/equivalent-difficulty-assignments.md)
 - **Governance & Policy:** [Participant Rules](docs/governance/participant-rules.md) | [AI-Use Policy](docs/governance/ai-use-policy.md) | [Privacy & Safeguarding](docs/governance/privacy-and-safeguarding.md) | [Scoring & Review Policy](docs/governance/scoring-and-review-policy.md)
-- **Operations & QA:** [Access & Submission Spec](docs/operations/access-and-submission-spec.md) | [Operational Runbook](docs/operations/operational-runbook.md) | [QA & Readiness Gate](docs/operations/qa-and-readiness-gate.md)
+- **Operations & QA:** [Access & Submission Spec](docs/operations/access-and-submission-spec.md) | [Operational Runbook](docs/operations/operational-runbook.md) | [Personas & Role Guides](docs/operations/personas-and-guides.md) | [QA & Readiness Gate](docs/operations/qa-and-readiness-gate.md)
 - **Static Portal & Tooling:** [`site/`](site/index.html) | [`scripts/pilot_ops.py`](scripts/pilot_ops.py) | [`tests/`](tests/test_pilot_ops.py)
 - [Contribution guide](CONTRIBUTING.md)
 - [Issue tracker](https://github.com/SankarGaneshb/cosmic-galaxy-challenge/issues)
