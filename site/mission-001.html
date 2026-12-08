@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission 001 — Galaxy Detective | PerandamΨ Cosmic Galaxy Challenge</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">PerandamΨ Cosmic Galaxy Challenge</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="mission-001.html" aria-current="page">Mission 001</a></li>
+          <li><a href="leaderboard.html">Provisional Leaderboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="card">
+      <span class="badge">Mission Version 1.0.0</span>
+      <span class="badge">Dataset Version 1.0.0</span>
+      <h1>Mission 001 — Galaxy Detective</h1>
+      <p><strong>Mission Question:</strong> What can you infer about a galaxy from its observable structure and supporting scientific evidence?</p>
+      <p><strong>Expected Effort:</strong> ~15–25 minutes. No coding prerequisite. Deadline: <code>2026-12-26T18:29:59Z</code> (26 Dec 2026, 23:59:59 IST).</p>
+    </section>
+
+    <section class="card" aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">Supplied Astronomical Evidence: NGC 1300</h2>
+      <div class="notice">
+        <strong>Product Type:</strong> Processed colour-composite RGB mosaic (not calibrated flux units).<br>
+        <strong>Credit / Licence:</strong> NASA, ESA, and The Hubble Heritage Team (STScI/AURA) — CC BY 4.0 / Public Domain.
+      </div>
+
+      <div class="viewer-controls" role="group" aria-label="Image zoom controls">
+        <button type="button" class="btn btn-secondary" onclick="setZoom(1)">Fit (100%)</button>
+        <button type="button" class="btn btn-secondary" onclick="setZoom(1.5)">Zoom 150%</button>
+        <button type="button" class="btn btn-secondary" onclick="setZoom(2.5)">Zoom 250%</button>
+        <a class="btn btn-secondary" href="assets/ngc1300/ngc1300-opo0501a.jpg" target="_blank" rel="noopener">Open Full Image (6637×3787)</a>
+      </div>
+
+      <div class="viewer-frame" tabindex="0" aria-label="NGC 1300 zoomable image frame">
+        <img
+          id="galaxy-img"
+          src="assets/ngc1300/ngc1300-opo0501a.jpg"
+          alt="Hubble Space Telescope ACS/WFC colour-composite image of galaxy NGC 1300 showing a bright central core, a straight stellar bar with dark dust lanes, and two grand-design spiral arms studded with blue and pinkish star-forming knots, surrounded by foreground stars with four-point diffraction spikes and faint background galaxies."
+        >
+      </div>
+
+      <h3>Provenance &amp; Limitations</h3>
+      <ul>
+        <li><strong>Target &amp; Coordinates (J2000):</strong> NGC 1300 (Eridanus) — RA <code>03h 19m 40.62s</code>, Dec <code>-19° 24' 43.38"</code>.</li>
+        <li><strong>Instrument &amp; Archive ID:</strong> HST ACS/WFC, ESA/Hubble <code>opo0501a</code>.</li>
+        <li><strong>Filters:</strong> <code>F435W</code> (B, blue), <code>F555W</code> (V, green), <code>F814W</code> (I) + <code>F658N</code> (Hα, red).</li>
+        <li><strong>Field of View &amp; WCS:</strong> ~<code>5.54 × 3.16</code> arcminutes. No embedded WCS/North-East compass in this JPEG.</li>
+        <li><strong>SHA-256:</strong> <code>2545384BEA9E6D6C1BF15031CB1A20548A4E4B66EDBFD61E5A9A33C5F52065B7</code></li>
+        <li><strong>Limitations:</strong> Do not infer exact stellar mass, dark-matter mass, redshift, distance, or star-formation rate from this stretched RGB image alone.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Your Tasks &amp; Submission</h2>
+      <ol>
+        <li>Classify the galaxy morphology and state your confidence (<code>High</code>, <code>Medium</code>, or <code>Low</code>).</li>
+        <li>Identify at least two observable features and cite specific visual evidence for each.</li>
+        <li>Provide a bounded interpretation separating direct observation from inference.</li>
+        <li>State at least one limitation, uncertainty, or plausible alternative explanation.</li>
+        <li>Disclose your methods/references and any AI tools used (or state <code>None</code>).</li>
+      </ol>
+      <p>
+        <a class="btn" href="#INSERT_PRIVATE_GOOGLE_FORM_URL" aria-describedby="form-note">Submit via Private Mission 001 Form</a>
+      </p>
+      <p id="form-note">
+        Use your assigned <code>Participant ID</code> (<code>FC-001</code>..<code>FC-020</code>). You may resubmit before <code>2026-12-26T18:29:59Z</code> (26 Dec 2026, 23:59:59 IST); your latest valid submission supersedes earlier versions. If the form is unavailable, email your structured response to <a href="mailto:b.sankarganesh@gmail.com">b.sankarganesh@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    PerandamΨ Cosmic Galaxy Challenge — Mission 001 v1.0.0 | Dataset v1.0.0
+  </footer>
+
+  <script>
+    function setZoom(scale) {
+      var img = document.getElementById("galaxy-img");
+      if (scale === 1) {
+        img.style.width = "100%";
+        img.style.maxWidth = "100%";
+      } else {
+        img.style.maxWidth = "none";
+        img.style.width = (scale * 100) + "%";
+      }
+    }
+  </script>
+</body>
+</html>

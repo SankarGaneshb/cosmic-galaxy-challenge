@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SankarGaneshb/cosmic-galaxy-challenge/docs/missions/mission-001-schema.json",
+  "title": "Mission 001 — Galaxy Detective Submission Schema",
+  "description": "Structured submission schema for PerandamΨ Cosmic Galaxy Challenge Founding Circle pilot (Mission 001 v1.0.0).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "participant_id",
+    "mission_version",
+    "dataset_version",
+    "morphology_classification",
+    "morphology_confidence",
+    "feature_1",
+    "feature_1_evidence",
+    "feature_2",
+    "feature_2_evidence",
+    "interpretation",
+    "uncertainty_or_alternative",
+    "methods_and_references",
+    "ai_disclosure"
+  ],
+  "properties": {
+    "participant_id": {
+      "type": "string",
+      "pattern": "^FC-[0-9]{3}$",
+      "description": "Assigned pseudonymous participant identifier (e.g., FC-001)."
+    },
+    "mission_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "dataset_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "morphology_classification": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "morphology_confidence": {
+      "type": "string",
+      "enum": ["High", "Medium", "Low"]
+    },
+    "feature_1": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 150
+    },
+    "feature_1_evidence": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 1500
+    },
+    "feature_2": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 150
+    },
+    "feature_2_evidence": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 1500
+    },
+    "interpretation": {
+      "type": "string",
+      "minLength": 30,
+      "maxLength": 2500
+    },
+    "uncertainty_or_alternative": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 1500
+    },
+    "methods_and_references": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 1000
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 1000
+    }
+  }
+}

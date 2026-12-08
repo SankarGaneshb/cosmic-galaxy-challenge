@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provisional Leaderboard | PerandamΨ Cosmic Galaxy Challenge</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">PerandamΨ Cosmic Galaxy Challenge</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="mission-001.html">Mission 001</a></li>
+          <li><a href="leaderboard.html" aria-current="page">Provisional Leaderboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="card">
+      <span class="badge badge-provisional">Provisional — pending human verification</span>
+      <h1>Founding Circle Pilot — Provisional Leaderboard</h1>
+      <p>Only pseudonymous display names are shown. No unreviewed score is final. Submission speed is not scored. Final rankings are published only after human verification under Issue #26 and #27.</p>
+      <p><strong>Last Updated (UTC):</strong> <span id="last-updated">2026-12-08T00:00:00Z (Pre-launch)</span></p>
+    </section>
+
+    <section class="card">
+      <h2>Entries</h2>
+      <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Pseudonym</th>
+            <th scope="col">Review Status</th>
+            <th scope="col">Provisional Score</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <tr>
+            <td colspan="4">Pilot has not opened yet (opens <code>2026-12-19T18:30:00Z</code> / 20 Dec 2026, 00:00 IST).</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    PerandamΨ Cosmic Galaxy Challenge — Provisional Leaderboard (Issue #25)
+  </footer>
+
+  <script>
+    fetch("data/leaderboard.json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.entries) || data.entries.length === 0) return;
+        document.getElementById("last-updated").textContent = data.last_updated_utc || "Unknown";
+        var tbody = document.getElementById("leaderboard-body");
+        tbody.innerHTML = "";
+        data.entries.forEach(function (entry) {
+          var tr = document.createElement("tr");
+          var tdName = document.createElement("td");
+          tdName.textContent = entry.pseudonym;
+          var tdStatus = document.createElement("td");
+          tdStatus.textContent = entry.review_status;
+          var tdScore = document.createElement("td");
+          tdScore.textContent = entry.provisional_score !== null && entry.provisional_score !== undefined
+            ? entry.provisional_score + " / 100 (Provisional)"
+            : "Pending / Not scored";
+          var tdNote = document.createElement("td");
+          tdNote.textContent = entry.label || "Provisional — pending human verification";
+          tr.appendChild(tdName);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdScore);
+          tr.appendChild(tdNote);
+          tbody.appendChild(tr);
+        });
+      })
+      .catch(function () {});
+  </script>
+</body>
+</html>

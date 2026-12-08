@@ -1,0 +1,7 @@
+# Keep confidential reviewer-only guide out of public repository until mission close
+docs/review/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
