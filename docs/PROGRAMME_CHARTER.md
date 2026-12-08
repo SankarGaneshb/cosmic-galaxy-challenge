@@ -76,7 +76,19 @@ The Cosmic Galaxy Challenge repository and programme are responsible for:
 
 Perandam-Ψ and Specsynth remain separate supporting projects and do not own or control Challenge operations.
 
-## 8. Founder and Programme Authority
+## 8. Non-goals and Boundaries
+
+The Challenge is not intended to:
+
+- Require formal academic qualifications, institutional affiliation, or prior professional astronomy experience.
+- Require participants to use Perandam-Ψ, Specsynth, or any particular software as a general condition of participation.
+- Guarantee scientific discoveries, research authorship, publication, academic credit, prizes, or institutional recognition.
+- Replace formal peer review, professional research standards, or the scientific judgement required for research-grade claims.
+- Imply any unconfirmed institutional, observatory, data-provider, or platform partnership or endorsement.
+
+Specific missions may introduce justified technical requirements, provided they are clearly disclosed and approved before participation.
+
+## 9. Founder and Programme Authority
 
 The Founder and Programme Owner holds overall programme-level responsibility and final authority over:
 
@@ -88,7 +100,7 @@ The Founder and Programme Owner holds overall programme-level responsibility and
 
 Operational tasks may be delegated to appropriately designated contributors. Delegation does not remove the Programme Owner's overall accountability.
 
-## 9. Competition, Recognition, and Integrity
+## 10. Competition, Recognition, and Integrity
 
 Competition and recognition should encourage participation and celebrate meaningful contributions without discouraging learning or experimentation.
 
@@ -101,7 +113,7 @@ The programme should:
 - Provide fair procedures for corrections and disputes.
 - Avoid rewarding unsupported claims or fabricated evidence.
 
-## 10. Event Model
+## 11. Event Model
 
 The programme distinguishes between an initial controlled pilot and any subsequent public event:
 
@@ -110,7 +122,7 @@ The programme distinguishes between an initial controlled pilot and any subseque
 
 Any extension of the pilot must be based on a documented operational reason and applied fairly to participants. A calendar date must never override scientific, privacy, security, submission/recovery, or reviewer-readiness requirements. If a hard readiness gate is not met, the pilot should be deferred.
 
-## 11. Programme Development
+## 12. Programme Development
 
 The programme will develop incrementally, beginning with a controlled pilot and expanding only when scientific, operational, privacy, and participant-support requirements are adequately addressed.
 
@@ -118,7 +130,7 @@ Pilot outcomes should inform future missions, programme design, and operational 
 
 A successful pilot is not defined solely by participant numbers or competition results. Participant engagement, learning experience, scientific quality, accessibility, and operational reliability are also important measures.
 
-## 12. Charter Review
+## 13. Charter Review
 
 This charter establishes the programme's foundational purpose, ownership, and boundaries. Specific operational procedures, mission requirements, participant policies, and evaluation rules may be maintained in separate documents.
 
