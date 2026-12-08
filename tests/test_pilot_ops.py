@@ -31,6 +31,13 @@ class TestPilotOps(unittest.TestCase):
         checksum_path = Path(__file__).resolve().parents[1] / "site" / "assets" / "ngc1300" / "checksums.sha256"
         self.assertTrue(pilot_ops.verify_provenance(checksum_path))
 
+    def test_assign_galaxy_variant_deterministic(self):
+        variants = ["VAR-A", "VAR-B", "VAR-C"]
+        first = pilot_ops.assign_galaxy_variant("FC-007", variants)
+        second = pilot_ops.assign_galaxy_variant("FC-007", variants)
+        self.assertEqual(first, second)
+        self.assertIn(first, variants)
+
     def test_resubmission_supersedes_and_late_excluded(self):
         rows = [
             _valid_row("FC-001", "2026-12-20T10:00:00Z", "Spiral"),

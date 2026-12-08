@@ -68,6 +68,16 @@ def make_receipt_id(participant_id: str, utc_ts: datetime, version_num: int) -> 
     return f"REC-{utc_ts.strftime('%Y%m%d')}-{participant_id}-{digest}"
 
 
+def assign_galaxy_variant(
+    participant_id: str, variants: list[str], salt: str = "fc-2026"
+) -> str:
+    """Deterministically assign a galaxy variant from a non-empty list."""
+    if not variants:
+        raise ValueError("variants must be non-empty")
+    digest = hashlib.sha256(f"{participant_id}|{salt}".encode("utf-8")).hexdigest()
+    return variants[int(digest, 16) % len(variants)]
+
+
 def ingest_submissions(
     rows: list[dict[str, Any]],
     close_utc: datetime = CLOSE_UTC,
