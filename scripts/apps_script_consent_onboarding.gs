@@ -68,6 +68,31 @@ function onConsentFormSubmit(e) {
     }
 
     if (!assignedId) {
+      if (maxNum >= 20) {
+        sheet.getRange(row, idx("status")).setValue("WAITLISTED_CAP_20");
+        const waitMail = {
+          to: email,
+          replyTo: "b.sankarganesh@gmail.com",
+          subject: "Founding Circle Pilot Full — You Are on the Priority List",
+          body: [
+            `Hi ${legalName},`,
+            "",
+            "Thank you for your interest in the PerandamΨ Cosmic Galaxy Challenge Founding Circle pilot!",
+            "All 20 pilot seats are now filled, so we have placed you on our priority notification list for the 2027 public challenge.",
+            "",
+            "Best regards,",
+            "B Sankar Ganesh (b.sankarganesh@gmail.com)"
+          ].join("\n")
+        };
+        if (isMinor && guardianEmail) waitMail.cc = guardianEmail;
+        MailApp.sendEmail(waitMail);
+        MailApp.sendEmail({
+          to: "b.sankarganesh@gmail.com",
+          subject: "[Cap Reached] 20-participant pilot limit reached",
+          body: `Row ${row} (${legalName}, ${email}) was waitlisted because 20 seats are filled. You may turn off 'Accepting responses' on the Consent Form.`
+        });
+        return;
+      }
       assignedId = "FC-" + String(maxNum + 1).padStart(3, "0");
     }
 
