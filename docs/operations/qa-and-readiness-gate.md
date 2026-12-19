@@ -15,8 +15,8 @@
 |---|---|---|---|
 | **Accessibility & Mobile** | Open `site/index.html`, `mission-001.html`, `leaderboard.html` on desktop & mobile viewport | Readable text, no horizontal overflow, zoom controls work | `[ ] Tested` |
 | **Keyboard & Screen Reader** | Navigate all links, skip-link, and zoom buttons via `Tab` / `Enter`; verify `alt` text on NGC 1300 | Visible focus ring, meaningful alt text, labelled controls | `[ ] Tested` |
-| **Access Control** | Attempt to open restricted Google Sheets from an unauthenticated/unauthorised account | Access denied; no private submission or identity mapping visible | `[ ] Tested` |
-| **Privacy & Redaction** | Inspect `site/data/leaderboard.json` and public `site/` HTML | Zero emails, legal names, `FC-xxx` IDs, minor flags, or reviewer notes | `[ ] Tested` |
+| **Access Control** | Attempt to open restricted Google Sheets from an unauthenticated/unauthorised account | Access denied; no private submission or identity mapping visible | `[x] Verified (HTTP 401 Unauthorized, 2026-12-19)` |
+| **Privacy & Redaction** | Inspect `site/data/leaderboard.json` and public `site/` HTML | Zero emails, legal names, `FC-xxx` IDs, minor flags, or reviewer notes | `[x] Verified (2026-12-19)` |
 | **Provenance Integrity** | Run `python scripts/pilot_ops.py --verify-provenance site/assets/ngc1300/checksums.sha256` | `PROVENANCE OK` (exact SHA-256 match) | `[x] Verified (Automated)` |
 | **Submission & Resubmission** | Submit `v1`, resubmit `v2` before `2026-12-26T18:29:59Z`, submit `v3` after close | `v1=SUPERSEDED`, `v2=ACTIVE_LATEST`, `v3=LATE_EXCLUDED`; receipts issued | `[x] Verified (Automated)` |
 | **Failure & Email Fallback** | Simulate form outage; intake via `b.sankarganesh@gmail.com` | Structured email accepted with UTC timestamp & receipt | `[ ] Dry-Run Tested` |
