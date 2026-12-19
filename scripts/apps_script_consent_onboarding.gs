@@ -68,8 +68,8 @@ function onConsentFormSubmit(e) {
     }
 
     if (!assignedId) {
-      if (maxNum >= 20) {
-        sheet.getRange(row, idx("status")).setValue("WAITLISTED_CAP_20");
+      if (maxNum >= 25) {
+        sheet.getRange(row, idx("status")).setValue("WAITLISTED_CAP_25");
         const waitMail = {
           to: email,
           replyTo: "b.sankarganesh@gmail.com",
@@ -77,8 +77,8 @@ function onConsentFormSubmit(e) {
           body: [
             `Hi ${legalName},`,
             "",
-            "Thank you for your interest in the PerandamΨ Cosmic Galaxy Challenge Founding Circle pilot!",
-            "All 20 pilot seats are now filled, so we have placed you on our priority notification list for the 2027 public challenge.",
+            "Thank you for your enthusiasm! Due to overwhelming response, we already expanded our Founding Circle pilot from 20 to 25 seats, and all 25 seats are now filled.",
+            "We have placed you on our priority notification list for the 2027 public challenge.",
             "",
             "Best regards,",
             "B Sankar Ganesh (b.sankarganesh@gmail.com)"
@@ -88,12 +88,19 @@ function onConsentFormSubmit(e) {
         MailApp.sendEmail(waitMail);
         MailApp.sendEmail({
           to: "b.sankarganesh@gmail.com",
-          subject: "[Cap Reached] 20-participant pilot limit reached",
-          body: `Row ${row} (${legalName}, ${email}) was waitlisted because 20 seats are filled. You may turn off 'Accepting responses' on the Consent Form.`
+          subject: "[Cap Reached] 25-participant extended pilot limit reached",
+          body: `Row ${row} (${legalName}, ${email}) was waitlisted because all 25 seats are filled. You may turn off 'Accepting responses' on the Consent Form.`
         });
         return;
       }
       assignedId = "FC-" + String(maxNum + 1).padStart(3, "0");
+      if (maxNum === 20) {
+        MailApp.sendEmail({
+          to: "b.sankarganesh@gmail.com",
+          subject: "[Pilot Milestone] 20 participants reached — extended seats 21–25 now active",
+          body: "20 participants have onboarded! Seats FC-021 to FC-025 are now open automatically."
+        });
+      }
     }
 
     sheet.getRange(row, idCol).setValue(assignedId);
