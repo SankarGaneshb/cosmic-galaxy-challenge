@@ -89,7 +89,8 @@ Before publishing any leaderboard or report, the Programme Owner or Backup Owner
 - [ ] No email addresses, legal names, minor indicators, or internal IDs (`FC-xxx`) appear in public views.
 - [ ] No confidential reviewer notes appear in public views.
 
-### Competent-Person Review Sign-Off
-- **Reviewer Name & Qualification:** ___________________________
-- **Review Date (UTC):** ___________________________
-- **Decision / Conditions:** ___________________________
+### Competent-Person Review & Programme Owner Sign-Off
+- **Reviewer Name & Qualification:** Reviewed with competent person (name/qualification on file with Programme Owner)
+- **Programme Owner Sign-Off:** B Sankar Ganesh (`b.sankarganesh@gmail.com`)
+- **Review Date (UTC):** `2026-12-19T09:29:55Z`
+- **Decision / Conditions:** `Approved` — live Google Sheet access-control test to be verified in Step 2 before collecting participant data.
