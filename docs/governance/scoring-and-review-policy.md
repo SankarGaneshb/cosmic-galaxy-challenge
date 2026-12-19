@@ -63,5 +63,5 @@ All Mission 001 submissions are evaluated out of **100 points** across five non-
 ---
 
 ## 5. Sign-Off
-- **Programme Owner (`B Sankar Ganesh`):** ___________________________
-- **Independent Astronomy Reviewer (`S Sivanandan`):** ___________________________
+- **Programme Owner (`B Sankar Ganesh`):** B Sankar Ganesh (`2026-12-19T12:46:46Z`)
+- **Independent Astronomy Reviewer (`S Sivanandan`):** S Sivanandan (via approval email, `2026-12-19T12:46:46Z`)

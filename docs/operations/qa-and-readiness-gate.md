@@ -33,8 +33,8 @@
 ## 3. Pilot Launch Go / No-Go Decision Record (#6 / #28)
 
 ### Launch Gate Checklist
-- [ ] **P0 (#12–15):** Charter, Participant Rules, AI-Use Policy, Privacy & Safeguarding Notice approved; **competent-person legal/privacy review signed**.
-- [ ] **P1 (#16–18):** **Independent Astronomy Reviewer (`S Sivanandan`)** signed off on NGC 1300 provenance, Mission 001 v1.0.0, and Reviewer Guide; Reviewer Guide kept off public site.
+- [x] **P0 (#12–15):** Charter, Participant Rules, AI-Use Policy, Privacy & Safeguarding Notice approved; **competent-person legal/privacy review signed**.
+- [x] **P1 (#16–18):** **Independent Astronomy Reviewer (`S Sivanandan`)** signed off on NGC 1300 provenance, Mission 001 v1.0.0, and Reviewer Guide; Reviewer Guide kept off public site.
 - [ ] **P2 (#20–23):** Live Google Form URL linked in `site/mission-001.html`; restricted sheets access-tested; full dry run completed.
 - [ ] **P3 (#24–27):** Rubric, reviewer calibration, provisional leaderboard, and dispute/ranking rules ready.
 - [ ] **P4 (#28–30):** Runbook, named roles, UTC timestamps, backup/restore, and QA matrix complete with zero unresolved critical defects.

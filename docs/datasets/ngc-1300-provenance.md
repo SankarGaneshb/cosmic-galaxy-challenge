@@ -59,5 +59,5 @@
 ## 7. Independent Astronomy Reviewer Sign-Off
 - **Reviewer:** S Sivanandan (`sivanandansankarganesh@gmail.com`)
 - **Review Scope:** Scientific suitability of `ngc1300-opo0501a.jpg` (`v1.0.0`) for Mission 001, accuracy of provenance/limitations, and appropriateness of expected participant claims.
-- **Decision:** `[ ] Approved` / `[ ] Changes Requested`
-- **Signature & Date (UTC):** ___________________________
+- **Decision:** `[x] Approved` / `[ ] Changes Requested`
+- **Signature & Date (UTC):** S Sivanandan (via approval email, `2026-12-19T12:46:46Z`)

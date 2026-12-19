@@ -61,5 +61,5 @@ Submission speed is **not** scored. AI use is **not** penalised or rewarded. All
 
 ## 6. Independent Astronomy Reviewer Sign-Off
 - **Reviewer:** S Sivanandan (`sivanandansankarganesh@gmail.com`)
-- **Decision:** `[ ] Approved` / `[ ] Changes Requested`
-- **Signature & Date (UTC):** ___________________________
+- **Decision:** `[x] Approved` / `[ ] Changes Requested`
+- **Signature & Date (UTC):** S Sivanandan (via approval email, `2026-12-19T12:46:46Z`)
