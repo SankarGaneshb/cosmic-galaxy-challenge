@@ -48,6 +48,10 @@ class TestPilotOps(unittest.TestCase):
         audit = pilot_ops.ingest_submissions([revoked_row], revoked_ids={"FC-009"})
         self.assertEqual(audit[0]["status"], "REVOKED_REJECTED")
 
+        unreg_row = _valid_row("FC-999", "2026-12-20T12:00:00Z")
+        audit_unreg = pilot_ops.ingest_submissions([unreg_row], allowed_ids={"FC-001", "FC-002"})
+        self.assertEqual(audit_unreg[0]["status"], "UNREGISTERED_REJECTED")
+
     def test_common_extension_close_utc_override(self):
         ext_close = pilot_ops.parse_utc("2026-12-29T18:29:59Z")
         row = _valid_row("FC-004", "2026-12-28T10:00:00Z")

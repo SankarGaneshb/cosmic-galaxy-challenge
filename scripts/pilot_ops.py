@@ -82,6 +82,7 @@ def ingest_submissions(
     rows: list[dict[str, Any]],
     close_utc: datetime = CLOSE_UTC,
     revoked_ids: set[str] | None = None,
+    allowed_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Ingest append-only submission rows, preserving history and marking latest valid."""
     revoked = revoked_ids or set()
@@ -104,6 +105,8 @@ def ingest_submissions(
 
         if pid in revoked:
             status = "REVOKED_REJECTED"
+        elif allowed_ids is not None and pid not in allowed_ids:
+            status = "UNREGISTERED_REJECTED"
         elif ts > close_utc:
             status = "LATE_EXCLUDED"
         elif errors:
@@ -245,6 +248,7 @@ def main() -> int:
     parser.add_argument("--ingest-csv", type=Path, help="Path to exported Google Form CSV")
     parser.add_argument("--close-utc", type=str, help="Override close UTC timestamp (e.g. for common extension)")
     parser.add_argument("--revoked-ids", type=str, default="", help="Comma-separated revoked participant IDs")
+    parser.add_argument("--allowed-ids", type=str, default="", help="Comma-separated registered active participant IDs")
     parser.add_argument("--out-audit", type=Path, help="Output path for audit JSON")
     parser.add_argument("--build-leaderboard", type=Path, help="Path to restricted review JSON")
     parser.add_argument("--out-leaderboard", type=Path, help="Output path for public leaderboard.json")
@@ -262,7 +266,8 @@ def main() -> int:
             rows = list(csv.DictReader(fh))
         close_dt = parse_utc(args.close_utc) if args.close_utc else CLOSE_UTC
         revoked = {x.strip() for x in args.revoked_ids.split(",") if x.strip()}
-        audit = ingest_submissions(rows, close_utc=close_dt, revoked_ids=revoked)
+        allowed = {x.strip() for x in args.allowed_ids.split(",") if x.strip()} or None
+        audit = ingest_submissions(rows, close_utc=close_dt, revoked_ids=revoked, allowed_ids=allowed)
         if args.out_audit:
             args.out_audit.write_text(json.dumps(audit, indent=2), encoding="utf-8")
         else:

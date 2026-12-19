@@ -110,6 +110,8 @@ function onConsentFormSubmit(e) {
       ? `Hi ${legalName} and ${guardianName},`
       : `Hi ${legalName},`;
 
+    const prefilledFormUrl = `https://docs.google.com/forms/d/e/1FAIpQLSf7k93GZS5VVx0g3wj1kWyUL9zh_QCcmD6KB6zpLylLflwRNQ/viewform?usp=pp_url&entry.1166675590=${encodeURIComponent(assignedId)}&entry.1464225433=1.0.0&entry.789525316=1.0.0`;
+
     const mailOptions = {
       to: email,
       replyTo: "b.sankarganesh@gmail.com",
@@ -123,7 +125,7 @@ function onConsentFormSubmit(e) {
         `- Your Public Pseudonym: ${pseudonym}`,
         "- Mission Portal: https://sankarganeshb.github.io/cosmic-galaxy-challenge/mission-001.html",
         "- Optional Beginner Primer: https://sankarganeshb.github.io/cosmic-galaxy-academy/",
-        "- Private Submission Form: https://forms.gle/5ZmBpkkqQ6LrN9KU8",
+        `- Your Pre-Filled Submission Form: ${prefilledFormUrl}`,
         "- Authoritative Deadline: 2026-12-26 23:59:59 IST (2026-12-26T18:29:59Z)",
         "",
         "You may resubmit using your same Participant ID before the deadline (your latest valid submission counts).",
