@@ -13,7 +13,7 @@ from typing import Any
 
 OPEN_UTC = datetime(2026, 12, 19, 18, 30, 0, tzinfo=timezone.utc)
 CLOSE_UTC = datetime(2026, 12, 26, 18, 29, 59, tzinfo=timezone.utc)
-PARTICIPANT_ID_RE = re.compile(r"^FC-[0-9]{3}$")
+PARTICIPANT_ID_RE = re.compile(r"^FC-([0-9]{3}|[0-9]{6})$")
 
 REQUIRED_TEXT_BOUNDS: dict[str, tuple[int, int]] = {
     "morphology_classification": (3, 120),

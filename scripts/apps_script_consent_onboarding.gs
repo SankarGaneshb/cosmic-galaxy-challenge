@@ -47,20 +47,19 @@ function onConsentFormSubmit(e) {
       return;
     }
 
-    // Assign next FC-XXX ID (avoid duplicates if email already exists)
+    // Assign unique random 6-digit FC-XXXXXX ID (avoid sequential guessing & duplicates)
     const idCol = idx("participant_id");
     const emailCol = idx("email");
     const lastRow = sheet.getLastRow();
     let assignedId = "";
-    let maxNum = 0;
+    const existingIdSet = new Set();
 
     if (lastRow > 1) {
       const existingEmails = sheet.getRange(2, emailCol, lastRow - 1, 1).getValues().flat();
       const existingIds = sheet.getRange(2, idCol, lastRow - 1, 1).getValues().flat();
       for (let i = 0; i < existingIds.length; i++) {
         const curId = String(existingIds[i] || "").trim();
-        const match = /^FC-(\d{3})$/.exec(curId);
-        if (match) maxNum = Math.max(maxNum, parseInt(match[1], 10));
+        if (curId) existingIdSet.add(curId);
         if (i + 2 !== row && String(existingEmails[i] || "").trim().toLowerCase() === email.toLowerCase() && curId) {
           assignedId = curId;
         }
@@ -68,7 +67,7 @@ function onConsentFormSubmit(e) {
     }
 
     if (!assignedId) {
-      if (maxNum >= 25) {
+      if (existingIdSet.size >= 25) {
         sheet.getRange(row, idx("status")).setValue("WAITLISTED_CAP_25");
         const waitMail = {
           to: email,
@@ -93,12 +92,15 @@ function onConsentFormSubmit(e) {
         });
         return;
       }
-      assignedId = "FC-" + String(maxNum + 1).padStart(3, "0");
-      if (maxNum === 20) {
+      do {
+        assignedId = "FC-" + String(Math.floor(100000 + Math.random() * 900000));
+      } while (existingIdSet.has(assignedId));
+
+      if (existingIdSet.size === 20) {
         MailApp.sendEmail({
           to: "b.sankarganesh@gmail.com",
           subject: "[Pilot Milestone] 20 participants reached — extended seats 21–25 now active",
-          body: "20 participants have onboarded! Seats FC-021 to FC-025 are now open automatically."
+          body: "20 participants have onboarded! Extended seats 21–25 are now open automatically."
         });
       }
     }

@@ -23,8 +23,8 @@
   "properties": {
     "participant_id": {
       "type": "string",
-      "pattern": "^FC-[0-9]{3}$",
-      "description": "Assigned pseudonymous participant identifier (e.g., FC-001)."
+      "pattern": "^FC-([0-9]{3}|[0-9]{6})$",
+      "description": "Assigned pseudonymous participant identifier (e.g., FC-482917)."
     },
     "mission_version": {
       "type": "string",
