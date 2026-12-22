@@ -1,0 +1,122 @@
+name: Pilot Daily Operations Digest
+
+on:
+  schedule:
+    # 8:00 PM IST (UTC+05:30) = 14:30 UTC, Dec 20–26
+    - cron: '30 14 20-26 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  post-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+
+      - name: Generate and post daily digest to Issue #32
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          gh issue list -R "$REPO" --state open --limit 30 \
+            --json number,title,updatedAt,assignees,labels > open_issues.json
+
+          gh issue view 32 -R "$REPO" --json title,comments > issue_32.json
+
+          git log -n 5 --oneline > recent_commits.txt
+
+          python3 - << 'PY'
+          import json
+          from datetime import datetime, timezone, timedelta
+
+          ist = timezone(timedelta(hours=5, minutes=30))
+          now_ist = datetime.now(ist)
+          cutoff_utc = datetime.now(timezone.utc) - timedelta(hours=24)
+
+          with open("open_issues.json", "r", encoding="utf-8") as f:
+              issues = json.load(f)
+
+          with open("issue_32.json", "r", encoding="utf-8") as f:
+              issue_32 = json.load(f)
+
+          with open("recent_commits.txt", "r", encoding="utf-8") as f:
+              commits = [line.strip() for line in f if line.strip()]
+
+          recent_issues = []
+          for issue in issues:
+              updated = datetime.fromisoformat(issue["updatedAt"].replace("Z", "+00:00"))
+              if updated >= cutoff_utc:
+                  recent_issues.append(issue)
+
+          owners = ["B Sankar Ganesh", "S Sivanandan", "S Jayasree"]
+          comments = issue_32.get("comments", [])
+          latest_comment_note = (
+              f"{len(comments)} comment(s) recorded on Issue #32."
+              if comments
+              else "No prior comments on Issue #32."
+          )
+
+          lines = [
+              f"## 8:00 PM IST Daily Operations Team Digest ({now_ist.strftime('%Y-%m-%d %H:%M IST')})",
+              "",
+              "### 1. Today's Completed Commits & Updates",
+              "**Recent commits:**",
+          ]
+          if commits:
+              lines.extend(f"- `{c}`" for c in commits)
+          else:
+              lines.append("- No recent commits found.")
+
+          lines.append("")
+          lines.append("**Issues updated in the last 24 hours:**")
+          if recent_issues:
+              for iss in recent_issues:
+                  lines.append(f"- #{iss['number']}: {iss['title']} (updated `{iss['updatedAt']}`)")
+          else:
+              lines.append("- No open issues updated in the last 24 hours.")
+
+          lines.extend([
+              "",
+              "### 2. Active Tasks & Blockers by Owner",
+              f"_Context from Issue #32: {latest_comment_note}_",
+              "",
+          ])
+
+          for owner in owners:
+              lines.append(f"- **{owner}**:")
+              lines.append("  - Active tasks / blockers: _Review open issues below and update status directly if completed._")
+
+          lines.extend([
+              "",
+              "**Open issues snapshot (up to 30):**",
+          ])
+          if issues:
+              for iss in issues:
+                  assignees = ", ".join(a.get("login", "") for a in iss.get("assignees", [])) or "unassigned"
+                  lines.append(f"- #{iss['number']}: {iss['title']} (`{assignees}`)")
+          else:
+              lines.append("- No open issues.")
+
+          lines.extend([
+              "",
+              "### 3. Next 24-Hour Actions",
+              "- Review open issues and confirm any blockers before the next 8:00 PM IST digest.",
+              "- Owners to update their own task/issue status directly once verified.",
+              "",
+              "---",
+              "_Automated digest posted by GitHub Actions (`pilot-daily-digest.yml`)._",
+          ])
+
+          with open("digest.md", "w", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          PY
+
+          gh issue comment 32 -R "$REPO" --body-file digest.md
